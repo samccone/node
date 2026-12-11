@@ -311,7 +311,7 @@ MaybeLocal<Data> BuiltinLoader::LookupAndCompile(
     // `CompileFunction()` call below, because this function may recurse if
     // there is a syntax error during bootstrap (because the fatal exception
     // handler is invoked, which may load built-in modules).
-    RwLock::ScopedLock lock(code_cache_->mutex);
+    RwLock::ScopedReadLock lock(code_cache_->mutex);
     auto cache_it = code_cache_->map.find(builtin_source->id);
     if (cache_it != code_cache_->map.end()) {
       // Transfer ownership to ScriptCompiler::Source later.
